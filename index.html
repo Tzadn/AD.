@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AD科技</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .jump-tip {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            z-index: 999;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="py-8 px-4">
+    <!-- 标题区域 -->
+    <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800">AD科技</h1>
+        <!-- 第一张图片（本地文件，需和HTML同目录） -->
+        <div class="mt-4 mx-auto w-64 h-64">
+            < img src="AD.png" alt="AD科技logo" class="w-full h-full object-contain">
+        </div>
+    </div>
+
+    <!-- 功能面板 -->
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-8">
+        <h2 class="text-2xl font-semibold text-gray-700 text-center mb-6">功能面板</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- 用户信息（跳转QQ群） -->
+            <a href=" " target="_blank" rel="noopener noreferrer" class="function-item text-center p-4 rounded-lg border border-gray-200 hover:border-blue-500 hover:shadow-md transition-all">
+                <div class="w-24 h-24 mx-auto mb-3">
+                    < img src="用户.png" alt="用户信息" class="w-full h-full object-contain rounded-full bg-white">
+                </div>
+                <p class="font-medium">用户信息</p >
+            </a >
+
+            <!-- 批量查询（跳转QQ群） -->
+            <a href="https://qm.qq.com/cgi-bin/qm/qr?k=5ZJZ7kPZ0a9X7lXJ3xQ7aF5tE8rS8y0M&jump_from=webapi" target="_blank" rel="noopener noreferrer" class="function-item text-center p-4 rounded-lg border border-gray-200 hover:border-blue-500 hover:shadow-md transition-all">
+                <div class="w-24 h-24 mx-auto mb-3">
+                    < img src="批量.png" alt="批量查询" class="w-full h-full object-contain rounded-full bg-white">
+                </div>
+                <p class="font-medium">批量查询</p >
+            </a >
+
+            <!-- 证件加工（跳转QQ群） -->
+            <a href="https://qm.qq.com/cgi-bin/qm/qr?k=5ZJZ7kPZ0a9X7lXJ3xQ7aF5tE8rS8y0M&jump_from=webapi" target="_blank" rel="noopener noreferrer" class="function-item text-center p-4 rounded-lg border border-gray-200 hover:border-blue-500 hover:shadow-md transition-all">
+                <div class="w-24 h-24 mx-auto mb-3">
+                    < img src="证件.png" alt="证件加工" class="w-full h-full object-contain rounded-full bg-white">
+                </div>
+                <p class="font-medium">证件加工</p >
+            </a >
+
+            <!-- 超级查询（跳转QQ群） -->
+            <a href="https://qm.qq.com/cgi-bin/qm/qr?k=5ZJZ7kPZ0a9X7lXJ3xQ7aF5tE8rS8y0M&jump_from=webapi" target="_blank" rel="noopener noreferrer" class="function-item text-center p-4 rounded-lg border border-gray-200 hover:border-blue-500 hover:shadow-md transition-all">
+                <div class="w-24 h-24 mx-auto mb-3">
+                    < img src="超级.png" alt="超级查询" class="w-full h-full object-contain rounded-full bg-white">
+                </div>
+                <p class="font-medium">超级查询</p >
+            </a >
+        </div>
+    </div>
+
+    <!-- 跳转提示 -->
+    <div class="jump-tip" id="jumpTip">
+        已帮您自动跳转至QQ群，请联系群主享受相应服务，群号为1072888097
+    </div>
+
+    <script>
+        // 点击功能项后显示提示（3秒后自动隐藏）
+        document.querySelectorAll('.function-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const tip = document.getElementById('jumpTip');
+                tip.style.display = 'block';
+                setTimeout(() => {
+                    tip.style.display = 'none';
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
